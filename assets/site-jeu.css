@@ -1,0 +1,19 @@
+.classement .titre-section{margin-bottom:24px}
+.classement .titre-section p:not(.surtitre){font-size:13px;font-weight:500;color:var(--doux)}
+.classement-corps{margin-top:24px}
+.classement-corps .note{margin-top:16px}
+.classement-corps .note a{color:var(--texte);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+.classement .tableau--classement thead th{background:var(--fond)}
+.classement .podium h3{overflow-wrap:anywhere}
+@media (min-width:990px){
+  .classement{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start}
+  .classement-tete{position:sticky;top:calc(var(--entete) + var(--haut-sur) + 24px)}
+  .classement-corps{margin-top:0;padding-top:6px}
+  .classement .podium{grid-template-columns:minmax(0,1fr);gap:10px}
+  .classement .podium .carte{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:18px;row-gap:2px;align-items:center;padding:16px 20px}
+  .classement .podium .carte-haut{display:contents}
+  .classement .podium .puce{grid-column:1;grid-row:1 / span 3}
+  .classement .podium .carte-haut .surtitre,.classement .podium h3,.classement .podium .ligne{grid-column:2}
+  .classement .podium .carte-haut .surtitre{align-self:end}
+  .classement .podium .ligne{margin-top:0;padding-top:0;align-self:start}
+}
