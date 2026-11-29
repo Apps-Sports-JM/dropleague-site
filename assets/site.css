@@ -148,6 +148,20 @@ table{border-collapse:collapse}
 
 html.menu-ouvert,html.menu-ouvert body{overflow:hidden}
 html.menu-ouvert body{position:fixed;left:0;right:0;width:100%}
+/* Barres de défilement classiques (Windows, Linux) : menu ouvert, la gouttière que scrollbar-gutter réserve à droite est rendue
+   au menu, qui couvre alors tout l'écran. La page dessous garde sa largeur (--barre, la largeur de la gouttière, posée par
+   site.js) ; le bandeau, l'en-tête, les onglets, les colonnes et le pied du menu gardent la disposition qu'ils avaient avant
+   (--compense : la gouttière, moins la barre propre du menu s'il en a une), leur fond allant jusqu'au bord. Les 100 % de
+   --compense ne valent la largeur utile du menu que dans ses enfants directs (ou dans un bloc posé en absolu sur l'un d'eux) :
+   l'onglet de droite et la colonne prolongent leur fond par un bloc de cette sorte. Quand les barres sont en surimpression
+   (mobile, Mac), site.js ne pose pas la classe barre-classique : rien ne change. */
+html.menu-ouvert.barre-classique{scrollbar-gutter:auto}
+html.menu-ouvert.barre-classique body{right:var(--barre);width:auto}
+.barre-classique .menu{--compense:max(0px, 100% + var(--barre) - 100vw)}
+.barre-classique .menu-barre .barre-haut{padding-right:var(--compense)}
+.barre-classique .onglets,.barre-classique .menu-corps{padding-right:var(--compense)}
+.barre-classique .menu-corps{position:relative}
+.barre-classique .onglet:last-child::after{content:"";position:absolute;top:0;right:0;bottom:0;width:var(--compense);background:inherit;border-bottom:inherit}
 .menu{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);color:var(--texte)}
 .menu > *{flex:0 0 auto}
 .menu > .menu-corps{flex:1 0 auto}
@@ -158,10 +172,10 @@ html.menu-ouvert body{position:fixed;left:0;right:0;width:100%}
 .menu-haut{
   position:sticky;top:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
   height:var(--entete);background:var(--fond);border-bottom:1px solid var(--trait);
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:calc(max(16px, env(safe-area-inset-right, 0px)) + var(--compense, 0px));
 }
-@media (min-width:600px){.menu-haut{padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:max(24px, env(safe-area-inset-right, 0px))}}
-@media (min-width:990px){.menu-haut{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}}
+@media (min-width:600px){.menu-haut{padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:calc(max(24px, env(safe-area-inset-right, 0px)) + var(--compense, 0px))}}
+@media (min-width:990px){.menu-haut{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:calc(max(40px, env(safe-area-inset-right, 0px)) + var(--compense, 0px))}}
 .explorer{font-size:15px;font-weight:500;color:var(--texte)}
 .fermer{justify-self:end;display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-right:-11px;padding:0 11px;border:0;border-radius:var(--r-s);background:none;color:var(--texte);font-size:15px;font-weight:500;cursor:pointer}
 .fermer:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
@@ -211,6 +225,8 @@ html.menu-ouvert body{position:fixed;left:0;right:0;width:100%}
   .colonne .second a{min-height:44px}
   .menu-photo{display:none}
   .menu-pied{display:flex;justify-content:center;padding:20px 16px 24px;background:var(--fond);border-top:1px solid var(--trait)}
+  .barre-classique .colonne::after{content:"";position:absolute;top:0;right:0;bottom:0;width:var(--compense);background:inherit}
+  .barre-classique .menu-pied{padding-right:calc(16px + var(--compense))}
 }
 @media (max-width:599px){
   .onglet{min-height:56px}
@@ -221,6 +237,10 @@ html.menu-ouvert body{position:fixed;left:0;right:0;width:100%}
   .grands a{min-height:64px;line-height:1.1;gap:12px}
   .grands a .fl{width:16px;height:16px}
   .colonne{padding:24px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));border-top:1px solid var(--trait)}
+  /* Une seule colonne : la grille fait toute la largeur du menu, ses blocs compensent eux-mêmes et leur fond va au bord */
+  .barre-classique .menu-corps{padding-right:0}
+  .barre-classique .grands,.barre-classique .colonne{padding-right:calc(max(16px, env(safe-area-inset-right, 0px)) + var(--compense))}
+  .barre-classique .colonne::after{content:none}
   .colonne .principale{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
   .colonne .principale li:last-child{grid-column:1 / -1}
   .colonne hr{margin:16px 0 8px}

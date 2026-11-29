@@ -54,7 +54,7 @@
       nom: 'Le jeu', sous: 'Ta ligue, tes compétitions',
       grands: [['Règles du jeu', '/regles/'], ['Entre amis', '/pronostics-rugby-entre-amis/'], ['Au bureau, au club', '/concours-pronostics-rugby/'], ['La Bagarre Générale', '/la-bagarre-generale/']],
       titre: 'Les compétitions', toutVoir: '/competitions/', toutVoirNom: 'Toutes les compétitions',
-      liste: [['Top 14', '/competitions/top-14/'], ['Pro D2', '/competitions/pro-d2/'], ['Champions Cup', '/competitions/champions-cup/'], ['Challenge Cup', '/competitions/challenge-cup/'], ['6 Nations', '/competitions/6-nations/'], ['Nations Championship', '/competitions/nations-championship/'], ['Coupe du monde', '/competitions/coupe-du-monde/', 'Bientôt']],
+      liste: [['Top 14', '/competitions/top-14/'], ['Pro D2', '/competitions/pro-d2/'], ['Champions Cup', '/competitions/champions-cup/'], ['Challenge Cup', '/competitions/challenge-cup/'], ['6 Nations', '/competitions/6-nations/'], ['Nations Championship', '/competitions/nations-championship/'], ['Coupe du monde', '/competitions/coupe-du-monde/']],
       second: [['Gestes techniques', '/regles/gestes-techniques/'], ['Le classement', '/la-bagarre-generale/#classement']],
       photo: 'bande', position: '62% 45%'
     },
@@ -164,9 +164,15 @@
     menu.style.setProperty('--menu-decalage', haut + 'px');
     choisir(defaut, false);
     memoY = window.pageYOffset || racine.scrollTop || 0;
+    // Largeur de la gouttière des barres de défilement classiques (0 quand elles sont en surimpression) : voir .barre-classique dans site.css
+    var barre = window.innerWidth - racine.clientWidth;
     menu.hidden = false;
     menu.scrollTop = 0;
     ouvrir.setAttribute('aria-expanded', 'true');
+    if (barre > 0) {
+      racine.style.setProperty('--barre', barre + 'px');
+      racine.classList.add('barre-classique');
+    }
     racine.classList.add('menu-ouvert');
     corps.style.top = (-memoY) + 'px';
     dehors = Array.prototype.filter.call(corps.children, function (e) { return e !== menu && e.tagName !== 'SCRIPT'; });
@@ -188,6 +194,8 @@
     dehors.forEach(function (e) { e.removeAttribute('inert'); });
     dehors = [];
     racine.classList.remove('menu-ouvert');
+    racine.classList.remove('barre-classique');
+    racine.style.removeProperty('--barre');
     corps.style.top = '';
     var avant = racine.style.scrollBehavior;
     racine.style.scrollBehavior = 'auto';
