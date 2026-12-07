@@ -98,16 +98,6 @@ table{border-collapse:collapse}
 
 .surtitre{font-family:var(--sans);font-size:var(--t-surtitre);font-weight:600;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-texte)}
 
-.barre-haut{background:var(--surface);border-bottom:1px solid var(--trait);color:var(--texte);font-size:13px;font-weight:500;line-height:1.35}
-.barre-haut .largeur{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:34px;padding-block:7px}
-.bh-court{display:none}
-@media (max-width:749px){
-  .barre-haut{font-size:12.5px}
-  .barre-haut .largeur{justify-content:center;text-align:center}
-  .bh-droite{display:none}
-}
-@media (max-width:429px){.bh-long{display:none}.bh-court{display:inline}}
-
 .entete{
   position:sticky;top:env(safe-area-inset-top, 0px);z-index:50;
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;
@@ -158,7 +148,6 @@ html.menu-ouvert body{position:fixed;left:0;right:0;width:100%}
 html.menu-ouvert.barre-classique{scrollbar-gutter:auto}
 html.menu-ouvert.barre-classique body{right:var(--barre);width:auto}
 .barre-classique .menu{--compense:max(0px, 100% + var(--barre) - 100vw)}
-.barre-classique .menu-barre .barre-haut{padding-right:var(--compense)}
 .barre-classique .onglets,.barre-classique .menu-corps{padding-right:var(--compense)}
 .barre-classique .menu-corps{position:relative}
 .barre-classique .onglet:last-child::after{content:"";position:absolute;top:0;right:0;bottom:0;width:var(--compense);background:inherit;border-bottom:inherit}
@@ -168,7 +157,6 @@ html.menu-ouvert.barre-classique body{right:var(--barre);width:auto}
 .menu.ouvre{animation:rideau .24s cubic-bezier(.2,.7,.2,1)}
 @keyframes rideau{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 .menu-barre{height:var(--menu-decalage,0px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.menu-barre .barre-haut{flex:0 0 auto}
 .menu-haut{
   position:sticky;top:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
   height:var(--entete);background:var(--fond);border-bottom:1px solid var(--trait);

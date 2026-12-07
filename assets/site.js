@@ -6,7 +6,7 @@
    Ce qu'il fait, et rien d'autre (aucun suivi, aucun stockage, aucun appel réseau) :
    1. il construit le menu plein écran (2 onglets « Le jeu » / « L'appli ») juste
       après l'en-tête, à partir de l'arborescence ci-dessous : une seule source
-      pour les 26 pages ;
+      pour toutes les pages ;
    2. il fait du lien « Menu » (qui mène au pied de page sans script) un bouton
       qui ouvre ce menu : dialogue modal, onglets au clavier (← → Début Fin),
       Échap, focus gardé dans le menu puis rendu à « Menu », page dessous figée ;
@@ -52,7 +52,7 @@
   var ARBO = {
     jeu: {
       nom: 'Le jeu', sous: 'Ta ligue, tes compétitions',
-      grands: [['Règles du jeu', '/regles/'], ['Entre amis', '/pronostics-rugby-entre-amis/'], ['Au bureau, au club', '/concours-pronostics-rugby/'], ['La Bagarre Générale', '/la-bagarre-generale/']],
+      grands: [['Règles du jeu', '/regles/'], ['Entre amis', '/pronostics-rugby-entre-amis/'], ['Au bureau, au club', '/concours-pronostics-rugby/'], ['La Bagarre Générale', '/la-bagarre-generale/'], ['Le Mag', '/mag/']],
       titre: 'Les compétitions', toutVoir: '/competitions/', toutVoirNom: 'Toutes les compétitions',
       liste: [['Top 14', '/competitions/top-14/'], ['Pro D2', '/competitions/pro-d2/'], ['Champions Cup', '/competitions/champions-cup/'], ['Challenge Cup', '/competitions/challenge-cup/'], ['6 Nations', '/competitions/6-nations/'], ['Nations Championship', '/competitions/nations-championship/'], ['Coupe du monde', '/competitions/coupe-du-monde/']],
       second: [['Gestes techniques', '/regles/gestes-techniques/'], ['Le classement', '/la-bagarre-generale/#classement']],
@@ -116,12 +116,6 @@
         '<a class="badge badge-apple" href="' + APPLE + '" target="_blank" rel="noopener"><img src="/badges/app-store-fr.svg" alt="Télécharger dans l’App Store" width="139" height="44"></a>' +
         '<a class="badge badge-google" href="' + GOOGLE + '" target="_blank" rel="noopener"><img src="/badges/google-play-fr.png" alt="Disponible sur Google Play" width="150" height="58"></a>' +
       '</div></div>';
-    var barre = doc.querySelector('.barre-haut');
-    if (barre) {
-      var copie = barre.cloneNode(true);
-      copie.removeAttribute('id');
-      m.querySelector('.menu-barre').appendChild(copie);
-    }
     return m;
   }
 

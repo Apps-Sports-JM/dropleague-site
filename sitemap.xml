@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dropleague.app/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://dropleague.app/pronostics-rugby-entre-amis/</loc>
@@ -103,5 +103,17 @@
   <url>
     <loc>https://dropleague.app/delete-account/</loc>
     <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://dropleague.app/mag/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://dropleague.app/mag/points-au-rugby/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://dropleague.app/mag/faire-des-pronos-sans-rien-y-connaitre/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>
